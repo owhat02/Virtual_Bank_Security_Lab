@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('계좌 조회', ~{::main})}">
+<body>
+<main>
+    <section class="hero">
+        <div class="wrap">
+            <div>
+                <p><span th:text="${account.alias}"></span> · <span class="num" th:text="${account.accountNumber}"></span>
+                    <span class="tag" th:if="${account.closed}">해지</span></p>
+                <h1><span th:text="${#numbers.formatInteger(account.balance, 1, 'COMMA')}"></span><small>원</small></h1>
+                <p>예금주 <span th:text="${account.member.name}"></span></p>
+            </div>
+            <div class="actions" th:if="${mine and !account.closed}">
+                <a class="btn light" th:href="@{/transfer(fromAccount=${account.accountNumber})}">송금</a>
+                <a class="btn ghost" th:href="@{/deposit(account=${account.accountNumber})}">입금</a>
+                <a class="btn ghost" th:href="@{/withdraw(account=${account.accountNumber})}">출금</a>
+                <a class="btn ghost" th:href="@{/accounts/{id}/manage(id=${account.id})}">계좌 관리</a>
+            </div>
+        </div>
+    </section>
+    <div class="wrap body">
+        <p class="ok" role="status" th:if="${param.opened}">계좌를 개설했습니다. 입금하면 바로 사용할 수 있습니다.</p>
+        <section>
+            <div class="head">
+                <h2>거래내역</h2>
+                <form class="search" th:action="@{/accounts/{id}(id=${account.id})}" method="get">
+                    <input name="keyword" th:value="${keyword}" placeholder="메모로 검색" aria-label="메모로 거래 검색">
+                    <button>검색</button>
+                </form>
+            </div>
+            <div class="empty" th:if="${#lists.isEmpty(entries)}"><p th:text="${keyword.isEmpty()} ? '거래내역이 없습니다.' : '검색한 메모가 들어간 거래가 없습니다.'"></p></div>
+            <div class="scroll" th:unless="${#lists.isEmpty(entries)}">
+                <table>
+                    <thead><tr><th>일시</th><th>구분</th><th>메모</th><th>상대 계좌</th><th class="r">금액</th><th class="r">잔액</th></tr></thead>
+                    <tbody>
+                    <tr th:each="e : ${entries}">
+                        <td th:text="${e.createdAt}"></td><td th:text="${e.type}"></td>
+                        <td th:text="${e.memo}"></td><td th:text="${e.counterparty}"></td>
+                        <td class="r" th:classappend="${e.income} ? 'in' : 'out'"
+                            th:text="${e.income ? '+' : '-'} + ${#numbers.formatInteger(e.amount, 1, 'COMMA')}"></td>
+                        <td class="r" th:text="${#numbers.formatInteger(e.balanceAfter, 1, 'COMMA')}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

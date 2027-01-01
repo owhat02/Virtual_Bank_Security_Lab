@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | SY Bank'"></title>
+    <link rel="icon" th:href="@{/css/logo.svg}">
+    <link rel="stylesheet" th:href="@{/css/bank.css}">
+    <script th:if="${me != null}" th:src="@{/js/bank.js}" defer></script>
+</head>
+<body>
+<header class="top">
+    <div class="wrap">
+        <a class="brand" th:href="@{/}"><img th:src="@{/css/logo.svg}" alt="" width="34" height="34">SY Bank</a>
+        <nav th:if="${me != null}" aria-label="주 메뉴">
+            <th:block th:if="${me.role.name() == 'CUSTOMER'}">
+                <a th:href="@{/}">내 계좌</a>
+                <a th:href="@{/transfer}">송금</a>
+                <a th:href="@{/deposit}">입금</a>
+                <a th:href="@{/withdraw}">출금</a>
+                <a th:href="@{/accounts/new}">계좌 개설</a>
+            </th:block>
+            <a th:if="${me.role.name() != 'CUSTOMER'}" th:href="@{/counselor/customers}">고객 목록</a>
+            <th:block th:if="${me.role.name() == 'ADMIN'}">
+                <a th:href="@{/admin/members}">전체 회원</a>
+                <a th:href="@{/admin/accounts}">전체 계좌</a>
+            </th:block>
+        </nav>
+        <div class="user" th:if="${me != null}">
+            <a th:href="@{/profile}"><span th:text="${me.name}"></span>님</a>
+            <form th:action="@{/logout}" method="post"><button class="text">로그아웃</button></form>
+        </div>
+        <div class="user" th:if="${me == null}">
+            <a th:href="@{/login}">로그인</a>
+            <a th:href="@{/signup}">회원가입</a>
+        </div>
+    </div>
+</header>
+<main th:replace="${content}"></main>
+<footer>
+    <div class="wrap">
+        <strong>SY Bank</strong>
+        <p>학습용 가상 은행입니다. 실제 금융회사와 관련이 없으며, 모든 계좌와 돈은 가짜입니다. 실제 개인정보를 입력하지 마세요.</p>
+    </div>
+</footer>
+</body>
+</html>

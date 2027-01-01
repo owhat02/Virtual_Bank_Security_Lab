@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('계좌 관리', ~{::main})}">
+<body>
+<main class="narrow">
+    <section class="panel">
+        <h1>계좌 관리</h1>
+        <p class="sub"><span th:text="${account.alias}"></span> · <span th:text="${account.accountNumber}"></span></p>
+        <p class="ok" role="status" th:if="${notice}" th:text="${notice}"></p>
+        <h2>계좌 비밀번호 변경</h2>
+        <p class="alert" role="alert" th:if="${pinError}" th:text="${pinError}"></p>
+        <form th:action="@{/accounts/{id}/pin(id=${account.id})}" method="post">
+            <div class="pair">
+                <label>새 계좌 비밀번호 <input class="pin" type="password" name="newPin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required></label>
+                <label>한 번 더 입력 <input class="pin" type="password" name="newPinConfirm" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required></label>
+            </div>
+            <label>로그인 비밀번호 <input type="password" name="password" autocomplete="current-password" required></label>
+            <button>변경하기</button>
+        </form>
+    </section>
+    <section class="panel">
+        <h2>계좌 해지</h2>
+        <p class="sub">잔액이 0원일 때 해지할 수 있고, 해지하면 되돌릴 수 없습니다. 지금 잔액은
+            <strong th:text="${#numbers.formatInteger(account.balance, 1, 'COMMA')} + '원'"></strong>입니다.</p>
+        <p class="alert" role="alert" th:if="${closeError}" th:text="${closeError}"></p>
+        <form th:action="@{/accounts/{id}/close(id=${account.id})}" method="post">
+            <label>로그인 비밀번호 <input type="password" name="password" autocomplete="current-password" required></label>
+            <button class="danger">해지하기</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

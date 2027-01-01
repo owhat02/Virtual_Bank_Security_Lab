@@ -1,24 +1,28 @@
 <!DOCTYPE html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>로그인 | 미니은행</title>
-    <link rel="stylesheet" th:href="@{/css/bank.css}">
-</head>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('로그인', ~{::main})}">
 <body>
-<main>
-    <h1>미니은행 로그인</h1>
-    <p class="error" th:if="${param.error}">아이디 또는 비밀번호가 올바르지 않습니다.</p>
-    <p th:if="${param.joined}">가입했습니다. 로그인하세요.</p>
-    <p th:if="${param.logout}">로그아웃했습니다.</p>
-    <form th:action="@{/login}" method="post">
-        <label>아이디 <input name="username" autocomplete="username" required></label>
-        <label>비밀번호 <input type="password" name="password" autocomplete="current-password" required></label>
-        <button>로그인</button>
-    </form>
-    <p><a th:href="@{/signup}">회원가입</a></p>
-    <p class="note">학습용 가상 은행입니다. 실제 개인정보를 입력하지 마세요.</p>
+<main class="gate">
+    <section class="pitch">
+        <p class="big">오늘 쓴 돈,<br>지금 남은 돈.</p>
+        <p>계좌 개설부터 송금까지 SY Bank에서 한 번에 확인하세요.</p>
+        <ul>
+            <li>통장을 만들고 바로 입금</li>
+            <li>받는 사람 이름을 확인하고 송금</li>
+            <li>메모로 찾는 거래내역</li>
+        </ul>
+    </section>
+    <section class="panel">
+        <h1>로그인</h1>
+        <p class="alert" role="alert" th:if="${param.error}">아이디 또는 비밀번호가 올바르지 않습니다.</p>
+        <p class="ok" role="status" th:if="${param.joined}">가입했습니다. 로그인하세요.</p>
+        <p class="ok" role="status" th:if="${param.logout}">로그아웃했습니다.</p>
+        <form th:action="@{/login}" method="post">
+            <label>아이디 <input name="username" autocomplete="username" required></label>
+            <label>비밀번호 <input type="password" name="password" autocomplete="current-password" required></label>
+            <button class="wide">로그인</button>
+        </form>
+        <p class="sub">처음이신가요? <a th:href="@{/signup}">회원가입</a></p>
+    </section>
 </main>
 </body>
 </html>

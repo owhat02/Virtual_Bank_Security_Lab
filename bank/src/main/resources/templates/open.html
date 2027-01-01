@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('계좌 개설', ~{::main})}">
+<body>
+<main class="narrow">
+    <section class="panel">
+        <h1>계좌 개설</h1>
+        <form th:action="@{/accounts}" th:object="${form}" method="post">
+            <label>통장 이름 <input th:field="*{alias}" maxlength="20" required></label>
+            <p class="error" th:errors="*{alias}"></p>
+            <div class="pair">
+                <div>
+                    <label>계좌 비밀번호 <input class="pin" type="password" th:field="*{pin}" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required></label>
+                    <p class="error" th:errors="*{pin}"></p>
+                </div>
+                <div>
+                    <label>한 번 더 입력 <input class="pin" type="password" th:field="*{pinConfirm}" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required></label>
+                    <p class="error" th:errors="*{pinConfirm}"></p>
+                </div>
+            </div>
+            <p class="hint">숫자 4자리. 입금, 출금, 송금할 때 사용합니다.</p>
+            <fieldset>
+                <legend>본인 확인</legend>
+                <label>로그인 비밀번호 <input type="password" th:field="*{password}" autocomplete="current-password" required></label>
+                <p class="error" th:errors="*{password}"></p>
+            </fieldset>
+            <button class="wide">개설하기</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

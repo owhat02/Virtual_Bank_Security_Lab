@@ -1,5 +1,8 @@
 package com.saeyeon.minibank.member;
 
+import com.saeyeon.minibank.account.Account;
+import com.saeyeon.minibank.account.AccountRepository;
+import com.saeyeon.minibank.account.TransactionRepository;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -9,19 +12,29 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.util.List;
+
 @Controller
 public class MemberController {
     private final MemberService memberService;
     private final MemberRepository members;
+    private final AccountRepository accounts;
+    private final TransactionRepository transactions;
 
-    public MemberController(MemberService memberService, MemberRepository members) {
+    public MemberController(MemberService memberService, MemberRepository members, AccountRepository accounts,
+                            TransactionRepository transactions) {
         this.memberService = memberService;
         this.members = members;
+        this.accounts = accounts;
+        this.transactions = transactions;
     }
 
     @GetMapping("/")
     public String home(Authentication authentication, Model model) {
-        model.addAttribute("member", members.findByLoginId(authentication.getName()).orElseThrow());
+        List<Account> mine = accounts.findByMemberLoginIdAndClosedAtIsNullOrderById(authentication.getName());
+        model.addAttribute("accounts", mine);
+        model.addAttribute("total", mine.stream().mapToLong(Account::getBalance).sum());
+        model.addAttribute("entries", transactions.recent(authentication.getName()));
         return "home";
     }
 
@@ -45,6 +58,25 @@ public class MemberController {
             return "signup";
         }
         return "redirect:/login?joined";
+    }
+
+    @GetMapping("/profile")
+    public String profile(@ModelAttribute("form") PasswordForm form) {
+        return "profile";
+    }
+
+    @PostMapping("/profile/password")
+    public String changePassword(@Valid @ModelAttribute("form") PasswordForm form, BindingResult errors,
+                                 Authentication authentication) {
+        if (!errors.hasFieldErrors("confirm") && !form.getNewPassword().equals(form.getConfirm())) {
+            errors.rejectValue("confirm", "mismatch", "새 비밀번호가 서로 다릅니다.");
+        }
+        if (!memberService.passwordMatches(authentication.getName(), form.getPassword())) {
+            errors.rejectValue("password", "wrong", "현재 비밀번호가 올바르지 않습니다.");
+        }
+        if (errors.hasErrors()) return "profile";
+        memberService.changePassword(authentication.getName(), form.getNewPassword());
+        return "redirect:/profile?changed";
     }
 
     /** 상담원에게는 고객만 보여 준다. */

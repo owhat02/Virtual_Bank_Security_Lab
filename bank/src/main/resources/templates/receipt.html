@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(${receipt.title + ' 완료'}, ~{::main})}">
+<body>
+<main class="narrow">
+    <section class="panel">
+        <h1 class="ask"><b th:text="${#numbers.formatInteger(receipt.amount, 1, 'COMMA')} + '원'"></b><br><span th:text="${receipt.title} + ' 완료'"></span></h1>
+        <dl>
+            <div th:if="${receipt.recipient}"><dt>받는 분</dt><dd th:text="${receipt.recipient}"></dd></div>
+            <div><dt th:text="${receipt.title == '입금' ? '입금 계좌' : '출금 계좌'}"></dt><dd th:text="${receipt.account}"></dd></div>
+            <div><dt>거래 후 잔액</dt><dd th:text="${#numbers.formatInteger(receipt.balance, 1, 'COMMA')} + '원'"></dd></div>
+        </dl>
+        <a class="btn wide" th:href="@{/}">확인</a>
+    </section>
+</main>
+</body>
+</html>
