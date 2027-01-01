@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>홈 | 미니은행</title>
+    <link rel="stylesheet" th:href="@{/css/bank.css}">
+</head>
+<body>
+<main>
+    <h1><span th:text="${member.name}"></span>님, 안녕하세요</h1>
+    <p>권한: <span th:text="${member.role.label}"></span></p>
+    <p th:if="${member.role.name() != 'CUSTOMER'}"><a th:href="@{/counselor/customers}">고객 목록</a></p>
+    <p th:if="${member.role.name() == 'ADMIN'}"><a th:href="@{/admin/members}">전체 회원</a></p>
+    <form th:action="@{/logout}" method="post"><button>로그아웃</button></form>
+</main>
+</body>
+</html>

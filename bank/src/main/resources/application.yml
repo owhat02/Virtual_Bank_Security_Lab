@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: mini-bank
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/minibank}
+    username: ${DB_USERNAME:minibank}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+server:
+  servlet:
+    session:
+      timeout: 10m
+      cookie:
+        http-only: true
+        same-site: lax
+
+bank:
+  staff-password: ${BANK_STAFF_PASSWORD:}
