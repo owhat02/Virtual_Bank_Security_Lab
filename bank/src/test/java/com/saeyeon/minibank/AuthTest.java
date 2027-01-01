@@ -11,6 +11,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
@@ -53,6 +54,7 @@ class AuthTest {
 
     @Value("${local.server.port}") int port;
     @Autowired WebApplicationContext context;
+    @Autowired JdbcTemplate jdbc;
     @Autowired MemberRepository members;
     @Autowired MemberService memberService;
     @Autowired PasswordEncoder passwordEncoder;
@@ -60,7 +62,7 @@ class AuthTest {
 
     @BeforeEach
     void setUp() {
-        members.deleteAll();
+        jdbc.execute("TRUNCATE members RESTART IDENTITY CASCADE");
         mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
     }
 

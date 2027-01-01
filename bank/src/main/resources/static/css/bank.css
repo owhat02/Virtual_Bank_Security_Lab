@@ -1,7 +1,7 @@
 body { margin: 0; font-family: system-ui, sans-serif; color: #1c2733; background: #f3f5f7; }
-main { max-width: 640px; margin: 48px auto; padding: 32px; background: #fff; border: 1px solid #d9dfe5; border-radius: 8px; }
+main { max-width: 760px; margin: 48px auto; padding: 32px; background: #fff; border: 1px solid #d9dfe5; border-radius: 8px; }
 label { display: block; margin-top: 16px; }
-input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 10px; font: inherit; }
+input, select { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 10px; font: inherit; }
 button { margin-top: 20px; padding: 10px 20px; font: inherit; color: #fff; background: #1f5f8b; border: 0; border-radius: 4px; cursor: pointer; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 8px; text-align: left; border-bottom: 1px solid #d9dfe5; }

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>계좌 | 미니은행</title>
+    <link rel="stylesheet" th:href="@{/css/bank.css}">
+</head>
+<body>
+<main>
+    <h1 th:text="${account.accountNumber}"></h1>
+    <p>잔액 <strong th:text="${#numbers.formatInteger(account.balance, 1, 'COMMA')} + '원'"></strong></p>
+    <form th:action="@{/accounts/{id}(id=${account.id})}" method="get">
+        <label>메모로 거래 검색 <input name="keyword" th:value="${keyword}"></label>
+        <button>검색</button>
+    </form>
+    <table>
+        <tr><th>일시</th><th>구분</th><th>금액</th><th>잔액</th><th>상대 계좌</th><th>메모</th></tr>
+        <tr th:each="e : ${entries}">
+            <td th:text="${e.createdAt}"></td><td th:text="${e.type}"></td>
+            <td th:text="${#numbers.formatInteger(e.amount, 1, 'COMMA')}"></td><td th:text="${#numbers.formatInteger(e.balanceAfter, 1, 'COMMA')}"></td>
+            <td th:text="${e.counterparty}"></td><td th:text="${e.memo}"></td>
+        </tr>
+    </table>
+    <p th:if="${#lists.isEmpty(entries)}">거래내역이 없습니다.</p>
+    <p><a th:href="@{/transfer}">이체</a> · <a th:href="@{/}">홈으로</a></p>
+</main>
+</body>
+</html>

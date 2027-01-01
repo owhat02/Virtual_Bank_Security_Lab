@@ -1,5 +1,6 @@
 package com.saeyeon.minibank.member;
 
+import com.saeyeon.minibank.account.AccountRepository;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -13,15 +14,18 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class MemberController {
     private final MemberService memberService;
     private final MemberRepository members;
+    private final AccountRepository accounts;
 
-    public MemberController(MemberService memberService, MemberRepository members) {
+    public MemberController(MemberService memberService, MemberRepository members, AccountRepository accounts) {
         this.memberService = memberService;
         this.members = members;
+        this.accounts = accounts;
     }
 
     @GetMapping("/")
     public String home(Authentication authentication, Model model) {
         model.addAttribute("member", members.findByLoginId(authentication.getName()).orElseThrow());
+        model.addAttribute("accounts", accounts.findByMemberLoginIdOrderById(authentication.getName()));
         return "home";
     }
 

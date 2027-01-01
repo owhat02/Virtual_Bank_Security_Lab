@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>이체 | 미니은행</title>
+    <link rel="stylesheet" th:href="@{/css/bank.css}">
+</head>
+<body>
+<main>
+    <h1>이체</h1>
+    <form th:action="@{/transfer}" th:object="${form}" method="post">
+        <p class="error" th:each="message : ${#fields.globalErrors()}" th:text="${message}"></p>
+        <label>출금 계좌
+            <select th:field="*{fromAccount}">
+                <option th:each="a : ${accounts}" th:value="${a.accountNumber}"
+                        th:text="${a.accountNumber} + ' (' + ${#numbers.formatInteger(a.balance, 1, 'COMMA')} + '원)'"></option>
+            </select>
+        </label>
+        <p class="error" th:errors="*{fromAccount}"></p>
+        <label>받는 계좌번호 <input th:field="*{toAccount}" placeholder="9000-0000-0000" required></label>
+        <p class="error" th:errors="*{toAccount}"></p>
+        <label>금액(원) <input type="number" min="1" th:field="*{amount}" required></label>
+        <p class="error" th:errors="*{amount}"></p>
+        <label>메모 <input th:field="*{memo}" maxlength="50"></label>
+        <p class="error" th:errors="*{memo}"></p>
+        <button>이체</button>
+    </form>
+    <p><a th:href="@{/}">홈으로</a></p>
+</main>
+</body>
+</html>

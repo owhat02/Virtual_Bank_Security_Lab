@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>전체 계좌 | 미니은행</title>
+    <link rel="stylesheet" th:href="@{/css/bank.css}">
+</head>
+<body>
+<main>
+    <h1>전체 계좌</h1>
+    <table>
+        <tr><th>계좌번호</th><th>아이디</th><th>이름</th><th>잔액</th></tr>
+        <tr th:each="a : ${accounts}">
+            <td><a th:href="@{/accounts/{id}(id=${a.id})}" th:text="${a.accountNumber}"></a></td>
+            <td th:text="${a.member.loginId}"></td><td th:text="${a.member.name}"></td>
+            <td th:text="${#numbers.formatInteger(a.balance, 1, 'COMMA')}"></td>
+        </tr>
+    </table>
+    <p><a th:href="@{/}">홈으로</a></p>
+</main>
+</body>
+</html>

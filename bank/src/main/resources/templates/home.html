@@ -10,8 +10,22 @@
 <main>
     <h1><span th:text="${member.name}"></span>님, 안녕하세요</h1>
     <p>권한: <span th:text="${member.role.label}"></span></p>
+    <p th:if="${param.transferred}">이체했습니다.</p>
+    <section th:if="${member.role.name() == 'CUSTOMER'}">
+        <h2>내 계좌</h2>
+        <table th:unless="${#lists.isEmpty(accounts)}">
+            <tr><th>계좌번호</th><th>잔액</th></tr>
+            <tr th:each="a : ${accounts}">
+                <td><a th:href="@{/accounts/{id}(id=${a.id})}" th:text="${a.accountNumber}"></a></td>
+                <td th:text="${#numbers.formatInteger(a.balance, 1, 'COMMA')} + '원'"></td>
+            </tr>
+        </table>
+        <p th:if="${#lists.isEmpty(accounts)}">아직 계좌가 없습니다.</p>
+        <p th:unless="${#lists.isEmpty(accounts)}"><a th:href="@{/transfer}">이체</a></p>
+        <form th:action="@{/accounts}" method="post"><button>계좌 개설 (가상 100만 원 지급)</button></form>
+    </section>
     <p th:if="${member.role.name() != 'CUSTOMER'}"><a th:href="@{/counselor/customers}">고객 목록</a></p>
-    <p th:if="${member.role.name() == 'ADMIN'}"><a th:href="@{/admin/members}">전체 회원</a></p>
+    <p th:if="${member.role.name() == 'ADMIN'}"><a th:href="@{/admin/members}">전체 회원</a> · <a th:href="@{/admin/accounts}">전체 계좌</a></p>
     <form th:action="@{/logout}" method="post"><button>로그아웃</button></form>
 </main>
 </body>
