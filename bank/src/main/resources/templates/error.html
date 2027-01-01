@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('요청을 처리하지 못했습니다', ~{::main})}">
+<body>
+<main class="narrow">
+    <section class="panel">
+        <h1>요청을 처리하지 못했습니다</h1>
+        <p>잠시 후 다시 시도하세요.</p>
+        <a class="btn" th:href="@{/}">홈으로</a>
+    </section>
+</main>
+</body>
+</html>

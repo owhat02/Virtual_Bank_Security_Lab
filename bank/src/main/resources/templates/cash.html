@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(${deposit ? '입금' : '출금'}, ~{::main})}">
+<body>
+<main class="narrow">
+    <section class="panel">
+        <h1 th:text="${deposit ? '입금' : '출금'}"></h1>
+        <p class="sub" th:text="${deposit ? '가상 ATM에 현금을 넣습니다.' : '가상 ATM에서 현금을 찾습니다.'}"></p>
+        <div class="empty" th:if="${#lists.isEmpty(accounts)}">
+            <p>먼저 계좌를 개설하세요.</p><a class="btn" th:href="@{/accounts/new}">계좌 개설</a>
+        </div>
+        <form th:unless="${#lists.isEmpty(accounts)}" th:action="${deposit} ? @{/deposit} : @{/withdraw}" th:object="${form}" method="post">
+            <p class="alert" role="alert" th:each="message : ${#fields.globalErrors()}" th:text="${message}"></p>
+            <label><span th:text="${deposit ? '입금할 계좌' : '출금할 계좌'}"></span>
+                <select th:field="*{account}">
+                    <option th:each="a : ${accounts}" th:value="${a.accountNumber}"
+                            th:text="${a.alias} + ' ' + ${a.accountNumber} + ' (' + ${#numbers.formatInteger(a.balance, 1, 'COMMA')} + '원)'"></option>
+                </select>
+            </label>
+            <p class="error" th:errors="*{account}"></p>
+            <label>금액(원) <input class="amount" type="number" min="1" max="100000000" th:field="*{amount}" required></label>
+            <p class="error" th:errors="*{amount}"></p>
+            <label>계좌 비밀번호 <input class="pin" type="password" name="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required></label>
+            <button class="wide" th:text="${deposit ? '입금하기' : '출금하기'}"></button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

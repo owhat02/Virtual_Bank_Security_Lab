@@ -1,24 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>회원가입 | 미니은행</title>
-    <link rel="stylesheet" th:href="@{/css/bank.css}">
-</head>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('회원가입', ~{::main})}">
 <body>
-<main>
-    <h1>회원가입</h1>
-    <form th:action="@{/signup}" th:object="${form}" method="post">
-        <label>아이디 <input th:field="*{loginId}" autocomplete="username" required></label>
-        <p class="error" th:errors="*{loginId}"></p>
-        <label>비밀번호 <input type="password" th:field="*{password}" autocomplete="new-password" required></label>
-        <p class="error" th:errors="*{password}"></p>
-        <label>이름 <input th:field="*{name}" required></label>
-        <p class="error" th:errors="*{name}"></p>
-        <button>가입</button>
-    </form>
-    <p class="note">학습용 가상 은행입니다. 실제 개인정보를 입력하지 마세요.</p>
+<main class="narrow">
+    <section class="panel">
+        <h1>회원가입</h1>
+        <form th:action="@{/signup}" th:object="${form}" method="post">
+            <label>아이디 <input th:field="*{loginId}" autocomplete="username" required></label>
+            <p class="hint">영문 소문자와 숫자 4~20자</p>
+            <p class="error" th:errors="*{loginId}"></p>
+            <label>비밀번호 <input type="password" th:field="*{password}" autocomplete="new-password" required></label>
+            <p class="hint">공백 없이 영문·숫자·특수문자 10~64자</p>
+            <p class="error" th:errors="*{password}"></p>
+            <label>이름 <input th:field="*{name}" required></label>
+            <p class="hint">실명 대신 가짜 이름을 쓰세요.</p>
+            <p class="error" th:errors="*{name}"></p>
+            <button class="wide">가입하기</button>
+        </form>
+        <p class="sub">이미 회원이신가요? <a th:href="@{/login}">로그인</a></p>
+    </section>
 </main>
 </body>
 </html>

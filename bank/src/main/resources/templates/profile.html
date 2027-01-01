@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('내 정보', ~{::main})}">
+<body>
+<main class="narrow">
+    <section class="panel">
+        <h1>내 정보</h1>
+        <p class="ok" role="status" th:if="${param.changed}">비밀번호를 바꿨습니다.</p>
+        <dl>
+            <div><dt>이름</dt><dd th:text="${me.name}"></dd></div>
+            <div><dt>아이디</dt><dd th:text="${me.loginId}"></dd></div>
+            <div><dt>구분</dt><dd th:text="${me.role.label}"></dd></div>
+        </dl>
+        <h2>로그인 비밀번호 변경</h2>
+        <form th:action="@{/profile/password}" th:object="${form}" method="post">
+            <label>현재 비밀번호 <input type="password" th:field="*{password}" autocomplete="current-password" required></label>
+            <p class="error" th:errors="*{password}"></p>
+            <label>새 비밀번호 <input type="password" th:field="*{newPassword}" autocomplete="new-password" required></label>
+            <p class="hint">공백 없이 영문·숫자·특수문자 10~64자</p>
+            <p class="error" th:errors="*{newPassword}"></p>
+            <label>새 비밀번호 한 번 더 <input type="password" th:field="*{confirm}" autocomplete="new-password" required></label>
+            <p class="error" th:errors="*{confirm}"></p>
+            <button>변경하기</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

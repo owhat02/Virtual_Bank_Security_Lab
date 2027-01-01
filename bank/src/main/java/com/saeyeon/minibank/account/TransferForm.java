@@ -15,11 +15,13 @@ public class TransferForm {
 
     @NotNull(message = "금액을 입력하세요.")
     @Min(value = 1, message = "1원 이상 입력하세요.")
-    @Max(value = 100_000_000, message = "한 번에 1억 원까지 이체할 수 있습니다.")
+    @Max(value = 100_000_000, message = "한 번에 1억 원까지 송금할 수 있습니다.")
     private Long amount;
 
     @Size(max = 50, message = "50자 이하로 입력하세요.")
     private String memo = "";
+
+    private String pin = "";
 
     public String getFromAccount() { return fromAccount; }
     public void setFromAccount(String fromAccount) { this.fromAccount = fromAccount; }
@@ -29,4 +31,6 @@ public class TransferForm {
     public void setAmount(Long amount) { this.amount = amount; }
     public String getMemo() { return memo; }
     public void setMemo(String memo) { this.memo = memo; }
+    public String getPin() { return pin; }
+    public void setPin(String pin) { this.pin = pin; }
 }

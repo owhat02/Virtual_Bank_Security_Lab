@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('송금 확인', ~{::main})}">
+<body>
+<main class="narrow">
+    <section class="panel">
+        <h1 class="ask"><span th:text="${recipient}"></span>님에게<br><b th:text="${#numbers.formatInteger(form.amount, 1, 'COMMA')} + '원'"></b>을 보낼까요?</h1>
+        <dl>
+            <div><dt>받는 계좌</dt><dd th:text="${form.toAccount}"></dd></div>
+            <div><dt>출금 계좌</dt><dd th:text="${form.fromAccount}"></dd></div>
+            <div th:unless="${#strings.isEmpty(form.memo)}"><dt>메모</dt><dd th:text="${form.memo}"></dd></div>
+        </dl>
+        <form th:action="@{/transfer}" th:object="${form}" method="post">
+            <p class="alert" role="alert" th:each="message : ${#fields.globalErrors()}" th:text="${message}"></p>
+            <input type="hidden" th:field="*{fromAccount}">
+            <input type="hidden" th:field="*{toAccount}">
+            <input type="hidden" th:field="*{amount}">
+            <input type="hidden" th:field="*{memo}">
+            <label>계좌 비밀번호 <input class="pin" type="password" name="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required autofocus></label>
+            <button class="wide">송금하기</button>
+        </form>
+        <p class="sub"><a th:href="@{/transfer}">취소하고 다시 입력</a></p>
+    </section>
+</main>
+</body>
+</html>

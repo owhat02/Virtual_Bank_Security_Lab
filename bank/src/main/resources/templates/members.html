@@ -1,22 +1,19 @@
 <!DOCTYPE html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>회원 목록 | 미니은행</title>
-    <link rel="stylesheet" th:href="@{/css/bank.css}">
-</head>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(${title}, ~{::main})}">
 <body>
-<main>
+<main class="wrap body">
     <h1 th:text="${title}"></h1>
-    <table>
-        <tr><th>번호</th><th>아이디</th><th>이름</th><th>권한</th></tr>
-        <tr th:each="m : ${members}">
-            <td th:text="${m.id}"></td><td th:text="${m.loginId}"></td>
-            <td th:text="${m.name}"></td><td th:text="${m.role.label}"></td>
-        </tr>
-    </table>
-    <p><a th:href="@{/}">홈으로</a></p>
+    <div class="scroll">
+        <table>
+            <thead><tr><th>번호</th><th>아이디</th><th>이름</th><th>권한</th></tr></thead>
+            <tbody>
+            <tr th:each="m : ${members}">
+                <td th:text="${m.id}"></td><td th:text="${m.loginId}"></td>
+                <td th:text="${m.name}"></td><td th:text="${m.role.label}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
 </main>
 </body>
 </html>

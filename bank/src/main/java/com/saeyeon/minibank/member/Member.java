@@ -29,6 +29,10 @@ public class Member {
         this.role = role;
     }
 
+    void changePassword(String newPasswordHash) {
+        passwordHash = newPasswordHash;
+    }
+
     public Long getId() { return id; }
     public String getLoginId() { return loginId; }
     public String getPasswordHash() { return passwordHash; }
