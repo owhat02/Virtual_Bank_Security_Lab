@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+target/
+*.log
+.cursor/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
